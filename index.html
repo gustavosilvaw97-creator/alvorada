@@ -121,7 +121,7 @@ a{color:inherit}
   cx.forEach(function(c){c.addEventListener('change',function(){caixa.className='quem';dica.textContent=texto;monta()})});monta();
 
   // Quem já confirmou aparece em verde para todos que abrirem o convite.
-  var api='https://olli-alvorada.netlify.app/presenca',meus=[],fixos=['Pablo','Gustavo'],placar=document.getElementById('placar');
+  var api='https://olli-alvorada.netlify.app/presenca',meus=[],fixos=['Pablo','Gustavo'],servidor=[],enviando=0,placar=document.getElementById('placar');
   function pinta(d){
     if(!d||!d.confirmados)return;
     d={confirmados:cx.map(function(c){return c.value}).filter(function(v){return fixos.indexOf(v)>=0||d.confirmados.indexOf(v)>=0})};
@@ -138,11 +138,12 @@ a{color:inherit}
     monta();
   }
   function envia(nomes,desfazer){
+    enviando++;if(!desfazer)pinta({confirmados:servidor.concat(nomes)});
     return fetch(api,{method:'POST',keepalive:true,body:JSON.stringify({nomes:nomes,desfazer:!!desfazer})})
-      .then(function(r){if(!r.ok)throw 0;return r.json()}).then(pinta)
-      .catch(function(){placar.textContent='Envie a mensagem no WhatsApp para confirmar a sua presença.'});
+      .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){enviando--;servidor=d.confirmados;pinta(d)})
+      .catch(function(){enviando--;meus=meus.filter(function(m){return nomes.indexOf(m)<0});pinta({confirmados:servidor});placar.textContent='Envie a mensagem no WhatsApp para confirmar a sua presença.'});
   }
-  function busca(){if(!document.hidden)fetch(api).then(function(r){return r.json()}).then(pinta).catch(function(){})}
+  function busca(){if(!document.hidden)fetch(api).then(function(r){return r.json()}).then(function(d){if(enviando||!d.confirmados)return;servidor=d.confirmados;pinta(d)}).catch(function(){})}
   document.getElementById('sim').addEventListener('click',function(e){
     var q=cx.filter(function(c){return c.checked&&!c.disabled}).map(function(c){return c.value});
     if(!q.length&&!meus.length&&cx.some(function(c){return !c.disabled})){
