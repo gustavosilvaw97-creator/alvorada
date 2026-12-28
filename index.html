@@ -139,7 +139,7 @@ a{color:inherit}
   function envia(nomes,desfazer){
     return fetch(api,{method:'POST',keepalive:true,body:JSON.stringify({nomes:nomes,desfazer:!!desfazer})})
       .then(function(r){if(!r.ok)throw 0;return r.json()}).then(pinta)
-      .catch(function(){placar.textContent='Não deu para marcar aqui agora. A mensagem do WhatsApp vale como confirmação.'});
+      .catch(function(){placar.textContent='Envie a mensagem no WhatsApp para confirmar a sua presença.'});
   }
   function busca(){if(!document.hidden)fetch(api).then(function(r){return r.json()}).then(pinta).catch(function(){})}
   document.getElementById('sim').addEventListener('click',function(e){
