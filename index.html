@@ -121,9 +121,10 @@ a{color:inherit}
   cx.forEach(function(c){c.addEventListener('change',function(){caixa.className='quem';dica.textContent=texto;monta()})});monta();
 
   // Quem já confirmou aparece em verde para todos que abrirem o convite.
-  var api='https://olli-alvorada.netlify.app/presenca',meus=[],placar=document.getElementById('placar');
+  var api='https://olli-alvorada.netlify.app/presenca',meus=[],fixos=['Pablo','Gustavo'],placar=document.getElementById('placar');
   function pinta(d){
     if(!d||!d.confirmados)return;
+    d={confirmados:cx.map(function(c){return c.value}).filter(function(v){return fixos.indexOf(v)>=0||d.confirmados.indexOf(v)>=0})};
     cx.forEach(function(c){
       var ok=d.confirmados.indexOf(c.value)>=0,era=c.disabled;
       c.parentNode.className=ok?'ok':'';c.disabled=ok;if(ok)c.checked=true;else if(era)c.checked=false;
@@ -150,7 +151,7 @@ a{color:inherit}
     }
     if(q.length){meus=meus.concat(q);setTimeout(function(){envia(q)},0)}
   });
-  busca();setInterval(busca,15000);document.addEventListener('visibilitychange',busca);
+  pinta({confirmados:[]});busca();setInterval(busca,15000);document.addEventListener('visibilitychange',busca);
   if(n)document.getElementById('ola').textContent=n[0]+', contamos com a sua presença.';
 })();
 </script>
