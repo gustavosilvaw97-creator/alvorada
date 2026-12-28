@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Oficina OLLI//Convite//PT-BR
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:alvorada-20270104@oficinaolli.com
+DTSTAMP:20261228T140000Z
+DTSTART:20270104T130000Z
+DTEND:20270104T140000Z
+SUMMARY:Reunião de fechamento – Alvorada Diesel Center
+LOCATION:Avenida Anhanguera\, 13105\, Bairro Ipiranga\, Goiânia - GO
+DESCRIPTION:Reunião de fechamento do projeto da fachada.\n\nParticipante
+ s: Marivaldo\, Dalmo\, Pablo e Gustavo (Oficina OLLI).\n\nProposta: http
+ s://propostas.oficinaolli.com/alvorada
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reunião
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
