@@ -43,7 +43,7 @@ h1{font-size:clamp(31px,9vw,58px);line-height:1.06;font-weight:800;letter-spacin
 .item h2{font-size:15px;font-weight:600;color:var(--soft);margin-bottom:3px}
 .item p{font-weight:600}
 a{color:inherit}
-.mapa{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px;text-decoration-color:var(--olli);text-decoration-thickness:3px}
+.mapa{margin-top:12px}
 .quem{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0 0}
 .quem legend{float:left;width:100%;font-weight:700;margin-bottom:10px}.quem legend{font-size:20px;padding:0}.quem legend span{display:block;font-size:17px;font-weight:400;color:var(--soft)}.quem.falta legend span{color:#b3261e;font-weight:700}.quem.falta label:not(.ok) span{border-color:#b3261e}
 .quem div{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -69,8 +69,8 @@ a{color:inherit}
 .btn.p{background:var(--olli);border-color:var(--olli)}
 .btn.p:hover{background:#f2c100;border-color:#f2c100}.btn.s:hover{background:#f3f4f5}
 .nota{font-size:15px;color:var(--soft);text-align:center;margin-top:-3px}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px;font-size:16px}
-.links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;color:var(--soft)}
+.btn.s{background:#fff;box-shadow:0 2px 0 #c9cdd1}.btn:active{transform:translateY(1px);box-shadow:none}
+.extras{margin-top:-10px}
 :focus-visible{outline:3px solid #1a5fd0;outline-offset:3px}
 @media(min-width:900px){
  main{grid-template-columns:1.05fr 1fr}
@@ -92,16 +92,20 @@ a{color:inherit}
 </section>
 <section class="dados" aria-label="Dados da reunião">
   <div class="quando"><div class="dia"><b>4</b><span>janeiro</span></div><div><strong>10 horas</strong>Segunda-feira</div></div>
-  <div class="item"><h2>Local</h2><p>Avenida Anhanguera, nº 13105<br>Bairro Ipiranga, Goiânia - GO</p><a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Anhanguera%2C%2013105%2C%20Bairro%20Ipiranga%2C%20Goi%C3%A2nia%20-%20GO" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  <div class="item"><h2>Local</h2><p>Avenida Anhanguera, nº 13105<br>Bairro Ipiranga, Goiânia - GO</p><a class="btn s mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Anhanguera%2C%2013105%2C%20Bairro%20Ipiranga%2C%20Goi%C3%A2nia%20-%20GO" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg>Abrir no mapa</a></div>
   <fieldset class="quem"><legend>Quem vai?<span id="dica">Marque o seu nome e confirme a presença.</span></legend><div>
     <label><input type="checkbox" value="Marivaldo"><span><i>Marivaldo<small>Confirmado</small></i></span></label><label><input type="checkbox" value="Dalmo"><span><i>Dalmo<small>Confirmado</small></i></span></label><label><input type="checkbox" value="Pablo"><span><i>Pablo<small>Confirmado</small></i></span></label><label><input type="checkbox" value="Gustavo"><span><i>Gustavo<small>Confirmado</small></i></span></label>
   </div><p class="placar" id="placar" aria-live="polite"></p></fieldset>
   <div class="acoes">
     <a class="btn p" id="sim" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>Confirmar presença</a>
     <p class="nota">Abre o WhatsApp com a mensagem pronta. É só enviar.</p>
-    <a class="btn s" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reuni%C3%A3o%20de%20fechamento%20%E2%80%93%20Alvorada%20Diesel%20Center&amp;dates=20270104T100000%2F20270104T110000&amp;ctz=America%2FSao_Paulo&amp;location=Avenida%20Anhanguera%2C%2013105%2C%20Bairro%20Ipiranga%2C%20Goi%C3%A2nia%20-%20GO&amp;details=Reuni%C3%A3o%20de%20fechamento%20do%20projeto%20da%20fachada.%0A%0AParticipantes%3A%20Marivaldo%2C%20Dalmo%2C%20Pablo%20e%20Gustavo%20%28Oficina%20OLLI%29.%0A%0AProposta%3A%20https%3A%2F%2Fpropostas.oficinaolli.com%2Falvorada" target="_blank" rel="noopener">Salvar no Google Agenda</a>
+    <a class="btn s" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reuni%C3%A3o%20de%20fechamento%20%E2%80%93%20Alvorada%20Diesel%20Center&amp;dates=20270104T100000%2F20270104T110000&amp;ctz=America%2FSao_Paulo&amp;location=Avenida%20Anhanguera%2C%2013105%2C%20Bairro%20Ipiranga%2C%20Goi%C3%A2nia%20-%20GO&amp;details=Reuni%C3%A3o%20de%20fechamento%20do%20projeto%20da%20fachada.%0A%0AParticipantes%3A%20Marivaldo%2C%20Dalmo%2C%20Pablo%20e%20Gustavo%20%28Oficina%20OLLI%29.%0A%0AProposta%3A%20https%3A%2F%2Fpropostas.oficinaolli.com%2Falvorada" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Salvar no Google Agenda</a>
   </div>
-  <div class="links"><a href="reuniao-alvorada.ics">Salvar no iPhone</a><a id="outro" href="#" target="_blank" rel="noopener">Pedir outro horário</a><a href="https://propostas.oficinaolli.com/alvorada" target="_blank" rel="noopener">Ver a proposta</a></div>
+  <div class="acoes extras">
+    <a class="btn s" href="reuniao-alvorada.ics"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></svg>Salvar no iPhone</a>
+    <a class="btn s" id="outro" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Pedir outro horário</a>
+    <a class="btn s" href="https://propostas.oficinaolli.com/alvorada" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Ver a proposta</a>
+  </div>
 </section>
 </main>
 <script>
