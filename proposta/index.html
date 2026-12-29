@@ -308,9 +308,9 @@ footer .id{display:flex;gap:12px;align-items:center;color:#fff}
 </style>
 <section class="end"><img id="fim" src="img/01n.jpg" alt="Fachada da Alvorada à noite"><div class="t"><h2>Desde 1977, <b>de cara nova</b></h2></div></section>
 <footer><span class="id"><svg class="olli" viewBox="0 0 2420 1790" role="img" aria-label="Oficina OLLI"><use href="#olli"/></svg>Oficina OLLI · Itapuranga, GO</span><span>Alvorada Diesel Center · Goiânia, GO</span></footer>
-<audio id="trilha" src="audio/trilha.mp3" loop preload="auto"></audio>
+<audio id="trilha" src="audio/boas-vindas.mp3" preload="auto"></audio>
 <div id="fala" role="status" hidden><span>Bem-vindo ao projeto da Alvorada</span><button>Pular a fala</button></div>
-<style>#fala{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:51;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:99px;background:#fff;color:#14171a;font:600 15px/1.25 Inter,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);width:max-content;max-width:calc(100vw - 24px)}#fala[hidden]{display:none}#fala button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#14171a;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer}</style>
+<style>#fala{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:51;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:99px;background:#fff;color:#14171a;font:600 15px/1.25 Inter,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);width:max-content;max-width:calc(100vw - 24px)}@media(min-width:901px){#fala{left:28px;bottom:22px;transform:none}}#fala[hidden]{display:none}#fala button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#14171a;color:#fff;font:700 14px Inter,sans-serif;cursor:pointer}</style>
 <script>
 {
 const WHATS='5562999005775',$=s=>document.querySelector(s);
@@ -340,7 +340,7 @@ $('#ap2').href=wa('Olá, Gustavo! Vi a proposta da Alvorada e quero aprovar a op
 $('#ofe').href=wa('Olá, Gustavo! Vi a proposta da Alvorada e quero fazer uma oferta.');
 const v3=$('#v3'),sai=()=>{const f=v3.querySelector('iframe');if(f)f.remove();v3.hidden=true;document.documentElement.style.overflow=''};document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe'),k=b.dataset.v;f.title=b.querySelector('b').textContent;const l=b.dataset.l;f.name='op'+OP+(l?'logos':'');if(window.M3)f.srcdoc=window.M3[k];else f.src=k+'/?op='+OP+(l?'&logos=1':'');v3.append(f);v3.hidden=false;document.documentElement.style.overflow='hidden';v3.querySelector('button').focus()});v3.querySelector('button').onclick=sai;addEventListener('keydown',e=>{if(e.key==='Escape'&&!v3.hidden)sai()});const au=$('#trilha'),sb=$('#som');let on=false;
 function setS(v){on=v;sb.textContent=v?'♪ Som ligado':'♪ Som';sb.setAttribute('aria-pressed',v)}
-let falou=true;const fl=$('#fala');
+let falou=false;const fl=$('#fala');
 function musica(){falou=true;fl.hidden=true;au.src='audio/trilha.mp3';au.loop=true;toca()}
 function toca(){const m=falou;au.volume=m?.25:1;const r=au.play();if(r&&r.then)r.then(()=>{setS(true);fl.hidden=m;if(!m)fetch('audio/trilha.mp3').catch(()=>0);else{let v=.25;const f=setInterval(()=>{v+=.03;au.volume=Math.min(v,.65);if(v>=.65)clearInterval(f)},120)}}).catch(()=>{setS(false);fl.hidden=true;addEventListener('pointerup',()=>{if(!on)toca()},{once:true})})}
 function play(){toca()}
