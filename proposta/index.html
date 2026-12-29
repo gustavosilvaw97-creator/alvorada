@@ -297,7 +297,7 @@ $('#ap2').href=wa('Olá, Gustavo! Vi a proposta da Alvorada e quero aprovar a op
 $('#ofe').href=wa('Olá, Gustavo! Vi a proposta da Alvorada e quero fazer uma oferta.');
 const v3=$('#v3'),sai=()=>{const f=v3.querySelector('iframe');if(f)f.remove();v3.hidden=true;document.documentElement.style.overflow=''};document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe'),k=b.dataset.v;f.title=b.querySelector('b').textContent;if(window.M3)f.srcdoc=window.M3[k];else f.src=k+'/';v3.append(f);v3.hidden=false;document.documentElement.style.overflow='hidden';v3.querySelector('button').focus()});v3.querySelector('button').onclick=sai;addEventListener('keydown',e=>{if(e.key==='Escape'&&!v3.hidden)sai()});const au=$('#trilha'),sb=$('#som');let on=false;
 function setS(v){on=v;sb.textContent=v?'♪ Som ligado':'♪ Som';sb.setAttribute('aria-pressed',v)}
-function play(){au.volume=0;const r=au.play();if(r&&r.then)r.then(()=>{setS(true);let v=0;const f=setInterval(()=>{v+=.01;au.volume=Math.min(v,.2);if(v>=.2)clearInterval(f)},120)}).catch(()=>setS(false))}
+function play(){au.volume=.25;const r=au.play();if(r&&r.then)r.then(()=>{setS(true);let v=.25;const f=setInterval(()=>{v+=.03;au.volume=Math.min(v,.65);if(v>=.65)clearInterval(f)},120)}).catch(()=>{setS(false);addEventListener('pointerup',()=>{if(!on)play()},{once:true})})}
 sb.onclick=()=>{if(on){au.pause();setS(false)}else play()};
 $('#eSom').onclick=()=>{$('#gate').classList.add('off');play()};$('#eMudo').onclick=()=>$('#gate').classList.add('off');
 }
